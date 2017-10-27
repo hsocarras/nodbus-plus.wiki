@@ -39,7 +39,7 @@ Example:
 	const nodbus = require('nodbus');
 	var localServer = new nodbus.ModbusTcpServer();
 
-net.Server is an EventEmitter with the following events:
+nodbus.ModbusTcpServer is an EventEmitter with the following events:
 
 ##### <div name="acces"></div> Event: 'access-denied'
 {net.socket} The connection object.
@@ -161,7 +161,7 @@ Array with server's suported modbus funcions.
 
 This function receive the modbus reques, procesing and return the modbu response.
 
-#### <div name="read"></div> Method: readData([register] [, offset] [, dataType])
+#### <div name="read"></div> Method: readData([register[, offset [, dataType]]])
 
 * register {number | string}
 * offset {number}
@@ -194,6 +194,8 @@ https://nodejs.org/api/buffer.html#buffer_buf_readfloatle_offset_noassert
 * 'double' 64 bits big endian double. See https://nodejs.org/api/buffer.html#buffer_buf_readdoublebe_offset_noassert
 * doubleLE: 64 bits litle endian double. See https://nodejs.org/api/buffer.html#buffer_buf_readdoublele_offset_noassert
 
+This method is used for user app to read data from the server address space.
+
 Example:
 
 		//set true coils 0, 1, 3, 4;
@@ -205,7 +207,7 @@ Example:
 		//return 1323
 		localServer.readData(3, 0, 'int');
 
-#### <div name="set"></div> Method: setData(value ,[area] [, offset] [, dataType])
+#### <div name="set"></div> Method: setData(value[ ,area[, offset[, dataType])
 
 * value
 * register {number | string}
@@ -240,6 +242,8 @@ https://nodejs.org/api/buffer.html#buffer_buf_readint16le_offset_noassert
 https://nodejs.org/api/buffer.html#buffer_buf_readfloatle_offset_noassert
 * 'double' 64 bits big endian double. See https://nodejs.org/api/buffer.html#buffer_buf_readdoublebe_offset_noassert
 * doubleLE: 64 bits litle endian double. See https://nodejs.org/api/buffer.html#buffer_buf_readdoublele_offset_noassert
+
+This method is used for user app to write data on the server address space.
 
 Example:
 
