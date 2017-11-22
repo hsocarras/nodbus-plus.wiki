@@ -6,6 +6,7 @@
 * [**Event:'data'**](#data)
 * [**Event:'disconnect'**](#disconn)
 * [**Event:'error'**](#error)
+* [**Event:'indication'**](#ind)
 * [**Event:'modbus_exeption'**](#mod-ex)
 * [**Event: 'raw_data'**](#raw)
 * [**Event: 'ready'**](#ready)
@@ -78,6 +79,12 @@ See: https://nodejs.org/api/net.html#net_event_close_1
 {object} error
 
 Emitted when an error occurs.
+
+##### <div name="ind"></div> Event:'indication'
+
+{Buffer} indication
+
+Emitted when a indication buffer is writen on socket.
 
 ##### <div name="mod-ex"></div> Event:'modbus_exeption'
 

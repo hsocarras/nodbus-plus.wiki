@@ -1,8 +1,8 @@
-### Welcome to the nodbus wiki!
+### Welcome to the nodbus-plus wiki!
 
 #### Table of Contents
 * [**Install**](#install)
-* [**API**](#api)	
+* [**API**](#api)
 * [**Tutorials**](#tutorials)
 
 ##### <div name="install"></div> Install:
