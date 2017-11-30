@@ -34,7 +34,7 @@ Create a modbus tcp client.
 
 Example:
 
-	const nodbus = require('nodbus');
+	const nodbus = require('nodbus-plus');
 	var client = new nodbus.ModbusTcpClient();
 
  One client instance can connect to only one slave. You can create several instance for each modbus slave on the net.

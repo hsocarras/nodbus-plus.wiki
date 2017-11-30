@@ -1,4 +1,4 @@
-### Class: ModbusTcpServer v0.4.0 Documentation
+### Class: ModbusTcpServer v0.5.0 Documentation
 
 #### Table of Contents
 * [**Constructor**](#const)
@@ -11,6 +11,7 @@
 * [**Event: 'listening'**](#listening)
 * [**Event:'modbus_exeption'**](#mod-ex)
 * [**Event: 'response'**](#resp)
+* [**Event: 'values'**](#val)
 * [**ModbusTcpServer.coils**](#coils)
 * [**ModbusTcpServer.inputs**](#inputs)
 * [**ModbusTcpServer.inputRegisters**](#input-reg)
@@ -36,7 +37,7 @@ The default value for port is 502
 
 Example:
 
-	const nodbus = require('nodbus');
+	const nodbus = require('nodbus-plus');
 	var localServer = new nodbus.ModbusTcpServer();
 
 nodbus.ModbusTcpServer is an EventEmitter with the following events:
@@ -91,6 +92,18 @@ Emitted when a modbus exeption is detected. See modbus protocol documentation. T
 {Buffer} response
 
 Emitted when a response buffer is writen on socket.
+
+#### <div name="val"></div> Event: 'values'
+>add in v0.5.0
+
+* {string} reference
+* {object} values
+
+**referece**: String indicating the reference address write. '0x' for coils or '4x' for holding register.
+
+**values** A map object whit address as keys and values write as values. In '4x' reference de value are represented by uint.
+
+Emitted when values are write on the server.
 
 #### <div name="coils"></div> Atribute: coils
 

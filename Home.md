@@ -3,13 +3,32 @@
 #### Table of Contents
 * [**Install**](#install)
 * [**API**](#api)
+  * [CreateSlave](#CSlave)  
+  * [ModbusTcpServer](https://github.com/hsocarras/nodbus/wiki/ModbusTcpServer)
+  * [ModbusSTcpServer](https://github.com/hsocarras/nodbus/wiki/ModbusSTcpServer)
+  * [ModbusTcpClient](https://github.com/hsocarras/nodbus/wiki/ModbusTcpClient)
 * [**Tutorials**](#tutorials)
 
 ##### <div name="install"></div> Install:
 
 ##### <div name="api"></div> API:
 
-* [ModbusTcpServer](https://github.com/hsocarras/nodbus/wiki/ModbusTcpServer)
-* [ModbusTcpClient](https://github.com/hsocarras/nodbus/wiki/ModbusTcpClient)
+###### <div name="CSlave"></div> Function:CreateSlave
+
+This function return a instance for a modbus tcp server, or modbus slave (rtu|ascii) over tcp, modbus slave over serial line are not suported yet.
+
+Parameters:
+* port {number|string} Define the port that server will listen, defaul 502, use a number for set a tcp port, or a string for a serial port ('com1'). Serial line are not suported yet.
+* modbusAddress {number|string}. Define the address off device acording with modbus specification. Default 'tcp'. A number between 1 or 247 make a serial slave over tcp if tcp network are selected on port parameter, to return a modbus tcp server use 'tcp' string instead.
+* mode {string} Define the frame format for modbus message. Default 'auto'. For' rtu frame only set 'rtu', for ascii frame only set 'ascii'. In 'auto' option the slave will check all modbus indication and identifies the frame format dinamicaly and can work with the same format.  
+
+Example.
+
+    const nodbus = require('nodbus-plus');
+
+    //Creating a Tcp Server
+    var ModbusSlave1 = nodbus.CreateSlave(502); // return new ModbusTcpServer(502)
+    //Creating a modbus slave serial over tcp
+    var ModbusSlave2 = nodbus.CreateSlave(505, 1); // return new ModbusSTcpServer(502, 1)
 
 ##### <div name="tutorials"></div> Tutorials:
