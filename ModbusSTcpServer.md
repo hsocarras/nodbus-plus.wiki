@@ -1,4 +1,4 @@
-### Class: ModbusSTcpServer v0.5.0 Documentation
+### Class: ModbusSTcpServer v0.6.0 Documentation
 
 #### Table of Contents
 * [**Constructor**](#const)

@@ -1,4 +1,4 @@
-### Class: ModbusTcpClient v0.4.0 Documentation
+### Class: ModbusTcpClient v0.6.0 Documentation
 
 #### Table of Contents
 * [**Constructor**](#const)
@@ -122,51 +122,58 @@ Describe the modbus slave that client will poll.
 * slaveDevice.remoteAddress: modbus address (1 to 247)
 * slaveDevice.timeout: timeout miliseconds with no response from server.
 
-#### <div name="rcoils"></div> Method: ReadCoilStatus(startCoil [, coilQuantity])
+#### <div name="rcoils"></div> Method: ReadCoilStatus([address [, startCoil [, coilQuantity]]])
 
+* address: Modbus address. Default 1.
 * startCoil: number with the first coil to read. Start at 0.
 * coilQuantity: number of coils to read. Default value is 1.
 
 This method send the modbus indication to read coils from the slave.
 
-#### <div name="rinp"></div> Method: ReadInputStatus(startInput [, inputQuantity])
+#### <div name="rinp"></div> Method: ReadInputStatus([address [, startInput [, inputQuantity]]])
 
+* address: Modbus address. Default 1.
 * startInput: number with the first input to read. Start at 0.
 * inputQuantity: number of inputs to read. Default value is 1.
 
 This method send the modbus indication to read inputs from the slave.
 
-#### <div name="rholr"></div> Method: ReadHoldingRegisters(startRegister[, RegisterQuantity])
+#### <div name="rholr"></div> Method: ReadHoldingRegisters([address [, startRegister[, RegisterQuantity]]])
 
+* address: Modbus address. Default 1.
 * startRegister: number with the first register to read. Start at 0.
 * RegisterQuantity: number of holdings registers to read. Default value is 1.
 
 This method send the modbus indication to read holding registers from the slave.
 
-#### <div name="rinpr"></div> Method: ReadInputRegisters(startRegister[, RegisterQuantity])
+#### <div name="rinpr"></div> Method: ReadInputRegisters([address [,startRegister[, RegisterQuantity]]])
 
+* address: Modbus address. Default 1.
 * startRegister: number with the first register to read. Start at 0.
 * RegisterQuantity: number of holdings registers to read. Default value is 1.
 
 This method send the modbus indication to read inputs registers from the slave.
 
-#### <div name="forces"></div> Method: ForceSingleCoil(value[, startCoil])
+#### <div name="forces"></div> Method: ForceSingleCoil(value [,address [, startCoil]])
 
 * value: boolean with the value to force.
+* address: Modbus address. Default 1.
 * startCoil: number with the coil to force. Default 0.
 
 This method send the modbus indication to force single coil on the slave.
 
-#### <div name="presets"></div> Method: PresetSingleRegister(value[, startRegister])
+#### <div name="presets"></div> Method: PresetSingleRegister(value [,address [, startRegister]])
 
 * value: number with the value to force. the values should be in range of  -32767 to 65535.
+* address: Modbus address. Default 1.
 * startRegister: number with the register to force. Default 0.
 
 This method send the modbus indication to force single coil on the slave.
 
-#### <div name="forcem"></div> Method: ForceMultipleCoils(forceData[, startCoil])
+#### <div name="forcem"></div> Method: ForceMultipleCoils(forceData [,address [, startCoil]])
 
 * forceData: array of boleans with the values to force with.
+* address: Modbus address. Default 1.
 * startRegister: number with the register to force. Default 0.
 
 This method send the modbus indication to force multiples coils on the slave.
@@ -176,9 +183,10 @@ Example:
     //forcing coils 3 to 10 to 1 0 0 0 1 1 1 0
     client.ForceMultipleCoils([1 0 0 0 1 1 1 0], 3);
 
-#### <div name="presetm"></div> Method: PresetMultipleRegisters(forceData[, startCoil])
+#### <div name="presetm"></div> Method: PresetMultipleRegisters(forceData [,address [, startCoil]])
 
 * forceData: array of number with the values to force with.
+* address: Modbus address. Default 1.
 * startRegister: number with the register to force. Default 0.
 
 This method send the modbus indication to force multiples registers on the slave.
@@ -188,8 +196,9 @@ Example:
     //forcing 3 to 3.14, 5 = -254, 6 to 70589
     client.ForceMultipleRegisters([3.14 -254 70589], 3);
 
-#### <div name="poll"></div> Method: Poll([register[, startItem[, numberItems[, itemsValues]]]])
+#### <div name="poll"></div> Method: Poll([address [,register [, startItem [,numberItems [,itemsValues]]]]])
 
+* address: Modbus address. Default 1.
 * register {string|number}
 * startItem {number}
 * numberItems {number}

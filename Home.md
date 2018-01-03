@@ -3,13 +3,17 @@
 #### Table of Contents
 * [**Install**](#install)
 * [**API**](#api)
-  * [CreateSlave](#CSlave)  
+  * [CreateSlave](#CSlave)
+  * [CreateMaster](#CMaster)  
   * [ModbusTcpServer](https://github.com/hsocarras/nodbus/wiki/ModbusTcpServer)
   * [ModbusSTcpServer](https://github.com/hsocarras/nodbus/wiki/ModbusSTcpServer)
   * [ModbusTcpClient](https://github.com/hsocarras/nodbus/wiki/ModbusTcpClient)
+  * [ModbusSTcpClient](https://github.com/hsocarras/nodbus/wiki/ModbusSTcpClient)
 * [**Tutorials**](#tutorials)
 
 ##### <div name="install"></div> Install:
+
+    npm install nodbus-plus
 
 ##### <div name="api"></div> API:
 
@@ -30,5 +34,23 @@ Example.
     var ModbusSlave1 = nodbus.CreateSlave(502); // return new ModbusTcpServer(502)
     //Creating a modbus slave serial over tcp
     var ModbusSlave2 = nodbus.CreateSlave(505, 1); // return new ModbusSTcpServer(502, 1)
+
+###### <div name="CMaster"></div> Function:CreateMaster
+
+This function return a instance for a modbus tcp client, or modbus master (rtu|ascii) over tcp, modbus master over serial line are not suported yet.
+
+Parameters:
+* port {string} Define the port that server will listen, defaul 'eth' for ethernet port, or a string for a serial port ('com1'). Serial line are not suported yet.
+* mode {string} Define the frame format for modbus message. Default 'tcp' for modbus tcp frame,  'rtu' for rtu, or 'ascii' for ascii frame.   
+
+Example.
+
+    const nodbus = require('nodbus-plus');
+
+    //Creating a Tcp client
+    var ModbusClient1 = nodbus.CreateMaster(); // return new ModbusTcpClient()
+    //Creating a modbus master serial over tcp
+    var ModbusMaster2 = nodbus.CreateMaster('eth', 'rtu'); // return new ModbusSTcpClient('rtu');
+
 
 ##### <div name="tutorials"></div> Tutorials:
