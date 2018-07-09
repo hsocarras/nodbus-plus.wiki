@@ -1,4 +1,4 @@
-### Class: ModbusTcpClient v0.6.0 Documentation
+### Class: ModbusTcpClient v0.6.2 Documentation
 
 #### Table of Contents
 * [**Constructor**](#const)
@@ -12,6 +12,7 @@
 * [**Event: 'ready'**](#ready)
 * [**Event: 'timeout'**](#timeout)
 * [**ModbusTcpClient.isConnected**](#status)
+* [**ModbusTcpClient.isIdle**](#idle_status)
 * [**ModbusTcpClient.mode**](#mode)
 * [**ModbusTcpClient.slaveDevice**](#slave)
 * [**ModbusTcpClient.ReadCoilStatus**](#rcoils)
@@ -84,6 +85,10 @@ See: https://nodejs.org/api/net.html#net_event_close_1
 
 Emitted when an error occurs.
 
+##### <div name="ind"></div> Event:'idle'
+
+Emitted when a response is received from slave. Indicate that the client is free to send other indication.
+
 ##### <div name="ind"></div> Event:'indication'
 
 {Buffer} indication
@@ -116,6 +121,12 @@ Type: {bool}
 
 A Boolean indicating whether or not the client is connected to a server.
 
+#### <div name="idle_status"></div> Atribute: isIdle
+
+Type: {bool}
+
+A Boolean indicating whether or not the client is free to send a request to server.
+
 #### <div name="mode"></div> Atribute: mode
 
 Type: {String}
@@ -137,6 +148,7 @@ Describe the modbus slave that client will poll.
 * address: Modbus address. Default 1.
 * startCoil: number with the first coil to read. Start at 0.
 * coilQuantity: number of coils to read. Default value is 1.
+* return: bool. True if succes, false if conection problem, or not idle.
 
 This method send the modbus indication to read coils from the slave.
 
@@ -145,6 +157,7 @@ This method send the modbus indication to read coils from the slave.
 * address: Modbus address. Default 1.
 * startInput: number with the first input to read. Start at 0.
 * inputQuantity: number of inputs to read. Default value is 1.
+* return: bool. True if succes, false if conection problem, or not idle.
 
 This method send the modbus indication to read inputs from the slave.
 
@@ -153,6 +166,7 @@ This method send the modbus indication to read inputs from the slave.
 * address: Modbus address. Default 1.
 * startRegister: number with the first register to read. Start at 0.
 * RegisterQuantity: number of holdings registers to read. Default value is 1.
+* return: bool. True if succes, false if conection problem, or not idle.
 
 This method send the modbus indication to read holding registers from the slave.
 
@@ -161,6 +175,7 @@ This method send the modbus indication to read holding registers from the slave.
 * address: Modbus address. Default 1.
 * startRegister: number with the first register to read. Start at 0.
 * RegisterQuantity: number of holdings registers to read. Default value is 1.
+* return: bool. True if succes, false if conection problem, or not idle.
 
 This method send the modbus indication to read inputs registers from the slave.
 
@@ -169,6 +184,7 @@ This method send the modbus indication to read inputs registers from the slave.
 * value: boolean with the value to force.
 * address: Modbus address. Default 1.
 * startCoil: number with the coil to force. Default 0.
+* return: bool. True if succes, false if conection problem, or not idle.
 
 This method send the modbus indication to force single coil on the slave.
 
@@ -177,6 +193,7 @@ This method send the modbus indication to force single coil on the slave.
 * value: number with the value to force. the values should be in range of  -32767 to 65535.
 * address: Modbus address. Default 1.
 * startRegister: number with the register to force. Default 0.
+* return: bool. True if succes, false if conection problem, or not idle.
 
 This method send the modbus indication to force single coil on the slave.
 
@@ -185,6 +202,7 @@ This method send the modbus indication to force single coil on the slave.
 * forceData: array of boleans with the values to force with.
 * address: Modbus address. Default 1.
 * startRegister: number with the register to force. Default 0.
+* return: bool. True if succes, false if conection problem, or not idle.
 
 This method send the modbus indication to force multiples coils on the slave.
 
@@ -198,6 +216,7 @@ Example:
 * forceData: array of number with the values to force with.
 * address: Modbus address. Default 1.
 * startRegister: number with the register to force. Default 0.
+* return: bool. True if succes, false if conection problem, or not idle.
 
 This method send the modbus indication to force multiples registers on the slave.
 
