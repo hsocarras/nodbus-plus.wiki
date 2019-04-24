@@ -6,6 +6,7 @@
 * [**Event:'data'**](#data)
 * [**Event:'disconnect'**](#disconn)
 * [**Event:'error'**](#error)
+* [**Event:'idle'**](#idle)
 * [**Event:'indication'**](#ind)
 * [**Event:'modbus_exeption'**](#mod-ex)
 * [**Event: 'raw_data'**](#raw)
@@ -84,6 +85,10 @@ See: https://nodejs.org/api/net.html#net_event_close_1
 {object} error
 
 Emitted when an error occurs.
+
+##### <div name="idle"></div> Event:'idle'
+
+Emitted when a response is received from slave or timeout event is fired. Indicate that the client is free to send other indication.
 
 ##### <div name="ind"></div> Event:'idle'
 

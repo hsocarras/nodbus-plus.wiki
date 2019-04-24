@@ -18,6 +18,7 @@
 * [**ModbusTcpServer.isListening**](#islistening)
 * [**ModbusTcpServer.holdingRegisters**](#holding)
 * [**ModbusTcpServer.maxConnections**](#maxconn)
+* [**ModbusTcpServer.modbusAddress**](#modbusAddress)
 * [**ModbusTcpServer.port**](#port)
 * [**ModbusTcpServer.supportedModbusFunctions**](#functions)
 * [**ModbusTcpServer.ProcessModbusIndication**](#process)
@@ -154,6 +155,12 @@ Represent the holding registers 4x reference address of a modbus slave. By defau
 Set the max number of connection allowed by server.
 
 See https://nodejs.org/dist/latest-v6.x/docs/api/net.html#net_server_maxconnections
+
+#### <div name="modbusAddress"></div> Atribute: modbusAddress
+
+Type: {Buffer}
+
+The device address acording to modbus serial specification, a number between 1 and 247. The setter throw a rangeerror when value is invalid.
 
 #### <div name="port"></div> Atribute: port
 

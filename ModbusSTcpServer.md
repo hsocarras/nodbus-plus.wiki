@@ -1,4 +1,4 @@
-### Class: ModbusSTcpServer v0.6.0 Documentation
+### Class: ModbusSTcpServer v0.6.4 Documentation
 
 #### Table of Contents
 * [**Constructor**](#const)
@@ -167,7 +167,7 @@ See https://nodejs.org/dist/latest-v6.x/docs/api/net.html#net_server_maxconnecti
 
 Type: {Buffer}
 
-The device address acording to modbus serial specification, a number between 1 and 247.
+The device address acording to modbus serial specification, a number between 1 and 247. The setter throw a rangeerror when value is invalid.
 
 #### <div name="mode"></div> Atribute: mode
 

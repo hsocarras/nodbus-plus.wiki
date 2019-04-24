@@ -1,4 +1,4 @@
-### Class: ModbusTcpClient v0.6.2 Documentation
+### Class: ModbusTcpClient v0.6.4 Documentation
 
 #### Table of Contents
 * [**Constructor**](#const)
@@ -84,7 +84,7 @@ Emitted when an error occurs.
 
 ##### <div name="idle"></div> Event:'idle'
 
-Emitted when a response is received from slave. Indicate that the client is free to send other indication.
+Emitted when a response is received from slave or timeout event is fired. Indicate that the client is free to send other indication.
 
 ##### <div name="ind"></div> Event:'indication'
 
